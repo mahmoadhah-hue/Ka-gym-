@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حديد: دفتر الجيم</title>
+<meta name="claude:search" content="تطبيق جيم بالعربية للموبايل. تسجّل فيه الأوزان والتكرارات وتشوف آخر أداء وتطورك، مع جدول أسبوعي ومؤقت راحة ومكتبة تمارين وتغذية ونوم.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#18222f;--mute:#5c6878;--line:#d9dee5;--blue:#1757c2;--red:#c9312b;--yel:#f2b705;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a22;--card:#1e2631;--ink:#edf0f4;--mute:#9aa6b6;--line:#313c4b;--blue:#4c8dff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a22;--card:#1e2631;--ink:#edf0f4;--mute:#9aa6b6;--line:#313c4b;--blue:#4c8dff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 Alexandria,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 14px 150px}h1{font-size:26px;margin:4px 0 12px}h2{font-size:17px;margin:20px 0 8px}
+.c{background:var(--card);border-radius:14px;padding:14px;margin-bottom:18px;border:1px solid var(--line)}
+button,input,select{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px 12px;max-width:100%}
+button{cursor:pointer}.p{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}.w{width:100%}
+.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r>input{flex:1;width:0;min-width:64px}.sp{justify-content:space-between}
+.m{color:var(--mute);font-size:13px}summary{cursor:pointer;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week div{text-align:center;font-size:11px;padding:6px 0;border-radius:8px;background:var(--card);border-bottom:5px solid var(--line)}
+.week .tr{border-color:var(--blue)}.week .dn{border-color:var(--yel)}.week .td{outline:2px solid var(--red)}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;padding:13px 0;color:var(--mute)}nav .on{color:var(--blue);font-weight:800}
+#tm{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom,0px));inset-inline:10px;background:var(--red);color:#fff;border-radius:14px;padding:8px 14px;display:none}
+#tm b{font-size:24px}#tm button{background:#fff;color:#18222f;padding:4px 10px}
+svg{width:100%;height:110px}textarea{width:100%;height:90px;background:var(--bg);color:var(--ink)}
+</style></head><body><main id="v"></main>
+<div id="tm" class="r sp"></div><nav id="n"></nav>
+<script>
+const M=['الصدر','الظهر','الأكتاف','الذراعين','الأرجل','البطن'];
+// [muscle, ar, en, how, mistake]
+const E=[
+[0,'ضغط بنش بالبار','Barbell Bench Press','ثبّت لوحي الكتف، نزّل البار لمنتصف الصدر وادفع','ارتداد البار عن الصدر'],
+[0,'ضغط مائل بالدمبل','Incline Dumbbell Press','مقعد بزاوية 30°، نزّل ببطء وادفع لفوق','رفع زاوية المقعد كثير'],
+[0,'تمرين الضغط','Push-Up','جسمك خط مستقيم، انزل بالصدر قرب الأرض','هبوط الحوض'],
+[1,'سحب أمامي','Lat Pulldown','اسحب البار لأعلى الصدر بالكوعين','التأرجح للخلف'],
+[1,'تجديف بالكيبل','Seated Cable Row','ظهر مستقيم، اسحب للبطن واضغط لوحي الكتف','تقويس الظهر'],
+[1,'تجديف بالدمبل','Dumbbell Row','اسند ركبة ويد، واسحب الكوع نحو الورك','لف الجذع'],
+[2,'ضغط أكتاف بالدمبل','Dumbbell Shoulder Press','ادفع فوق الرأس وشد البطن','تقويس أسفل الظهر'],
+[2,'رفرفة جانبية','Lateral Raise','ارفع لمستوى الكتف والكوع مثني قليلاً','وزن ثقيل وتأرجح'],
+[2,'سحب للوجه','Face Pull','اسحب الحبل نحو الوجه والكوعان عاليان','سحبه نحو الصدر'],
+[3,'مرجحة بايسبس','Dumbbell Curl','الكوع ثابت بجانب الجسم','تحريك الظهر'],
+[3,'ترايسبس بالكيبل','Triceps Pushdown','ثبّت الكوعين وافرد الذراع كاملاً','ابتعاد الكوعين'],
+[3,'مرجحة المطرقة','Hammer Curl','الكفان متقابلان، ارفع بتحكم','النزول بسرعة'],
+[4,'سكوات','Barbell Squat','القدمان بعرض الكتف، انزل والركبة باتجاه الأصابع','دخول الركبتين للداخل'],
+[4,'ضغط الأرجل','Leg Press','انزل لحد ما يبقى الحوض ملتصقاً','قفل الركبة بعنف'],
+[4,'رفعة رومانية','Romanian Deadlift','ادفع الوركين للخلف والظهر مستقيم','تدوير الظهر'],
+[5,'بلانك','Plank','شد البطن والمؤخرة، وسجّل الثواني مكان التكرارات','رفع أو هبوط الحوض'],
+[5,'كرنش','Crunch','ارفع أعلى الظهر فقط','شد الرقبة باليد'],
+[5,'رفع الأرجل','Leg Raise','الظهر ملتصق، نزّل الرجلين ببطء','تقويس الظهر']];
+['ضغط بنش بالدمبل:Dumbbell Bench Press|ضغط مائل بالبار:Incline Barbell Press|ضغط منحدر:Decline Bench Press|ضغط صدر بالجهاز:Machine Chest Press|تفتيح بالدمبل:Dumbbell Fly|تفتيح بالجهاز:Pec Deck|تفتيح بالكيبل:Cable Crossover|متوازي للصدر:Chest Dips','عقلة:Pull-Up|عقلة بقبضة معكوسة:Chin-Up|تجديف بالبار:Barbell Row|تجديف T:T-Bar Row|تجديف بالجهاز:Machine Row|سحب بذراع مفرودة:Straight Arm Pulldown|رفعة ميتة:Deadlift|تمديد الظهر:Back Extension','ضغط بالبار:Overhead Press|ضغط أرنولد:Arnold Press|ضغط أكتاف بالجهاز:Machine Shoulder Press|رفرفة أمامية:Front Raise|رفرفة خلفية:Rear Delt Fly|رفرفة جانبية بالكيبل:Cable Lateral Raise|سحب عمودي:Upright Row|هز الأكتاف:Shrugs','بايسبس بالبار:Barbell Curl|بايسبس مقعد مائل:Incline Curl|بايسبس ارتكاز:Preacher Curl|بايسبس بالكيبل:Cable Curl|تركيز:Concentration Curl|ترايسبس فوق الرأس:Overhead Triceps Extension|سكل كرشر:Skull Crusher|بنش قبضة ضيقة:Close Grip Bench Press|متوازي ترايسبس:Triceps Dips','سكوات أمامي:Front Squat|هاك سكوات:Hack Squat|سكوات بلغاري:Bulgarian Split Squat|طعنات:Lunges|مد الرجل:Leg Extension|ثني الرجل:Leg Curl|دفع الورك:Hip Thrust|سمانة واقف:Standing Calf Raise|سمانة جالس:Seated Calf Raise','كرنش بالكيبل:Cable Crunch|رفع الأرجل معلق:Hanging Leg Raise|دراجة:Bicycle Crunch|لف روسي:Russian Twist|متسلق الجبل:Mountain Climbers|عجلة البطن:Ab Wheel|بلانك جانبي:Side Plank'].forEach((t,m)=>t.split('|').forEach(x=>E.push([m,...x.split(':')])));
+const DN=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const K='hadid';let S={plan:{},log:[],food:[],sleep:[],goal:{t:'تضخيم',cal:2500,pro:130},rest:90,days:3,lvl:'مبتدئ',focus:-1},tab=-1;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+let ei=-1;const base=E.length,cl=s=>s.replace(/[<>"&]/g,'').trim();
+function apply(){E.length=base;(S.custom||[]).forEach(x=>E.push(x));Object.entries(S.ed||{}).forEach(([i,x])=>E[i]=x);if(S.color)document.documentElement.style.setProperty('--blue',S.color)}
+apply();
+function saveEx(){const a=cl($('en1').value);if(!a){$('en1').focus();return}const x=[num('em'),a,cl($('en2').value),cl($('eh').value),cl($('ex').value)];if(ei<0){(S.custom||(S.custom=[])).push(x);ei=base+S.custom.length-1}else if(ei>=base)S.custom[ei-base]=x;else(S.ed||(S.ed={}))[ei]=x;apply();toast='انحفظ التمرين';save();draw()}
+function hide(){const h=S.hid||(S.hid={});h[ei]=!h[ei];save();draw()}
+function saveApp(){S.name=cl($('an').value);S.title=cl($('at').value);S.rest=num('ar')||90;S.color=$('ac1').value;apply();toast='انحفظ';save();draw()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast='تعذّر الحفظ على هذا الجهاز';}};let toast='';
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const $=i=>document.getElementById(i),num=i=>+$(i).value||0,esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function make(){const n=S.days,D={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,6]}[n];
+const split=n<4?[[0,1,2,4,5],[4,1,0,3,5],[1,0,4,2,3]]:[[0,2,3],[1,3,5],[4,5]];
+S.plan={};D.forEach((d,i)=>{let ms=split[i%3],a=[];ms.forEach(m=>{let c=S.lvl=='مبتدئ'?1:2;if(m==S.focus)c++;const all=E.map((e,j)=>e[0]==m?j:-1).filter(j=>j>=0);for(let k=0;k<Math.min(c,3);k++)a.push(all[(k+(n<4?i:0))%3])});S.plan[d]=a});save();draw()}
+const sugg=()=>S.goal.t=='تنشيف'?'3 مجموعات × 12–15':S.lvl=='مبتدئ'?'3 مجموعات × 8–12':'4 مجموعات × 6–12';
+const hist=i=>S.log.filter(x=>x.e==i);
+const fmt=l=>l.s.map(s=>s.w+'كغ×'+s.r).join('، ');
+function add(i){const w=num('w'+i),r=num('r'+i);if(!r){$('r'+i).focus();return}
+let l=S.log.find(x=>x.e==i&&x.d==day());if(!l){l={d:day(),e:i,s:[]};S.log.push(l)}l.s.push({w,r});save();draw();rest(S.rest)}
+function undo(i){const l=S.log.find(x=>x.e==i&&x.d==day());l.s.pop();if(!l.s.length)S.log.splice(S.log.indexOf(l),1);save();draw()}
+let end=0,iv;
+function rest(s){try{ac=ac||new AudioContext;ac.resume()}catch(e){}end=Date.now()+s*1000;clearInterval(iv);iv=setInterval(tick,500);$('tm').style.display='flex';$('tm').innerHTML='<span>راحة <b id="t"></b></span><span><button onclick="end+=30000;tick()">+30 ث</button> <button onclick="stop()">إيقاف</button></span>';tick()}
+function tick(){const s=Math.ceil((end-Date.now())/1000);if(s<=0){clearInterval(iv);$('t').textContent='خلصت!';try{navigator.vibrate&&navigator.vibrate([300,100,300]);const o=ac.createOscillator();o.connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}catch(e){}return}$('t').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function stop(){clearInterval(iv);$('tm').style.display='none'}
+const open={};
+function card(i,td){const e=E[i],h=hist(i),now=h.find(x=>x.d==day()),prev=h.filter(x=>x.d!=day()).pop(),last=(now||prev)?.s.at(-1);
+const top=l=>Math.max(...l.s.map(s=>s.w));
+return `<details class="c" ${open[i]?'open':''} ontoggle="open[${i}]=this.open"><summary>${e[1]} ${now?'✓':''}<div class="m" dir="ltr">${e[2]}</div></summary>
+${td?`<p class="m">المقترح: ${sugg()}<br>آخر مرة: ${prev?fmt(prev):'لا يوجد سجل بعد'}</p>
+${now?`<p>اليوم: ${fmt(now)} <button onclick="undo(${i})">حذف آخر مجموعة</button>${prev?`<br><span class="m">أعلى وزن مقارنة بالسابق: <bdi dir="ltr">${top(now)-top(prev)>0?'+':''}${+(top(now)-top(prev)).toFixed(2)}</bdi> كغ</span>`:''}</p>`:''}
+<div class="r"><input id="w${i}" type="number" inputmode="decimal" placeholder="الوزن كغ" value="${last?last.w:''}"><input id="r${i}" type="number" inputmode="numeric" placeholder="تكرارات" value="${last?last.r:''}"><button class="p" onclick="add(${i})">سجّل</button></div><p><button class="w" onclick="keep([${i}])">${isK(i)?'✓ محفوظ بالأرشيف':'احفظ التمرين بالأرشيف'}</button></p>`:''}
+<p>العضلة: ${M[e[0]]}${e[3]?`<br>الأداء: ${e[3]}.<br>خطأ شائع: ${e[4]}.`:''}</p>
+<a style="color:var(--blue)" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[2]+' proper form')}">ابحث عن فيديو على يوتيوب</a>
+<p class="m">بدائل: ${E.filter((x,j)=>j!=i&&x[0]==e[0]).map(x=>x[1]).join('، ')}</p>
+${td?`<button onclick="swap(${i})">الجهاز مشغول؟ بدّله</button> <button onclick="rm(${i})">شيله من اليوم</button> <button onclick="ei=${i};tab=9;draw();scrollTo(0,0)">✏️ عدّل التمرين</button>`:''}</details>`}
+const td=()=>S.plan[new Date().getDay()]||[];
+function swap(i){const a=td(),alt=E.map((x,j)=>j).filter(j=>E[j][0]==E[i][0]&&!a.includes(j));if(!alt.length)return;a[a.indexOf(i)]=alt[0];open[alt[0]]=true;save();draw()}
+function rm(i){const a=td();a.splice(a.indexOf(i),1);save();draw()}
+const sets=i=>S.log.find(x=>x.e==i&&x.d==day())?.s||[];
+const isK=i=>JSON.stringify(S.arc?.[day()]?.[i])==JSON.stringify(sets(i));
+function keep(ids){const a=S.arc||(S.arc={}),o=a[day()]||(a[day()]={});ids.forEach(i=>o[i]=sets(i).map(s=>({...s})));toast='انحفظ بالأرشيف';save();draw()}
+function back(ids){const t=new Date().getDay(),a=S.plan[t]||(S.plan[t]=[]);ids.forEach(i=>{if(!a.includes(i))a.push(i)});tab=0;save();draw();scrollTo(0,0)}
+function drop(d){delete S.arc[d];save();draw()}
+let gk=0,ac;
+let tday=new Date().getDay(),q='';
+function put(i){const a=S.plan[tday]||(S.plan[tday]=[]),k=a.indexOf(i);k<0?a.push(i):a.splice(k,1);save();draw()}
+let mus=0,pick=0;
+function chart(i){const p=hist(i).map(l=>Math.max(...l.s.map(s=>s.w)||0)),r=hist(i).map(l=>l.s.reduce((a,s)=>a+s.r,0));
+if(!p.length)return'<p class="m">سجّل هذا التمرين لتشوف تطوره.</p>';
+const line=(a,c,t)=>{const mx=Math.max(...a,1),pts=a.map((v,k)=>[a.length>1?290-k*280/(a.length-1):150,95-v/mx*80]);return`<p class="m">${t}: ${a.at(-1)}</p><svg viewBox="0 0 300 100"><polyline fill="none" stroke="var(${c})" stroke-width="3" points="${pts.join(' ')}"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="var(${c})"/>`).join('')}</svg>`};
+return line(p,'--blue','أعلى وزن (كغ)')+line(r,'--red','مجموع التكرارات')}
+function week(k){const from=new Date();from.setDate(from.getDate()-from.getDay()-7*k);const a=[...Array(7)].map((_,i)=>{const d=new Date(from);d.setDate(d.getDate()+i);return day(d)});const l=S.log.filter(x=>a.includes(x.d));return{days:new Set(l.map(x=>x.d)).size,vol:l.reduce((t,x)=>t+x.s.reduce((v,s)=>v+s.w*s.r,0),0)}}
+function food(){const n=$('fn').value.trim();if(!n&&!num('fc'))return;S.food.push({d:day(),n:n||'وجبة',c:num('fc'),p:num('fp'),k:num('fk'),f:num('ff')});save();draw()}
+function sleep(){const a=$('sa').value,b=$('sb').value;if(!a||!b)return;const m=t=>{const[h,n]=t.split(':');return h*60+ +n};S.sleep=S.sleep.filter(x=>x.d!=day());S.sleep.push({d:day(),a,b,h:+(((m(b)-m(a)+1440)%1440)/60).toFixed(1)});save();draw()}
+function restore(){try{const o=JSON.parse($('bk').value);if(!Array.isArray(o.log))throw 0;Object.assign(S,o);apply();save();toast='رجعت البيانات';draw()}catch(e){toast='النص مش نسخة احتياطية صحيحة';draw()}}
+function draw(){const t=new Date().getDay(),g=S.goal;let h='';
+if(tab==0){const w=week(0);h=`<h1>${td().length?'تمرين اليوم':Object.keys(S.plan).length?'اليوم راحة':'أهلاً، جهّز جدولك'}</h1>
+<div class="week">${DN.map((d,k)=>{const c=new Date();c.setDate(c.getDate()-t+k);return`<div class="${S.plan[k]?.length?'tr':''} ${S.log.some(x=>x.d==day(c))?'dn':''} ${k==t?'td':''}">${d}</div>`}).join('')}</div>
+<p class="m">هذا الأسبوع: ${w.days} أيام تمرين</p>
+${td().length?'<button class="p w" style="background:var(--red);border-color:var(--red);margin-bottom:12px" onclick="gk=0;tab=8;draw();scrollTo(0,0)">▶ ابدأ التمرين</button>':''}<button class="p w" onclick="tday=new Date().getDay();tab=1;draw();scrollTo(0,0)">+ أضف من كل التمارين</button><p class="m">${td().length?'تمارينك اليوم: '+td().length+'. اضغط على التمرين لتسجّل.':'ما في تمارين لليوم لسا.'}</p>${td().map(i=>card(i,1)).join('')}${td().length?'<button class="p w" onclick="keep(td())">احفظ تمرين اليوم كله</button>':''}`}
+if(tab==1){const a=S.plan[tday]||[];h=`<h1>التمارين</h1><p>أضف على يوم <select onchange="tday=+this.value;draw()">${DN.map((d,k)=>`<option value="${k}" ${k==tday?'selected':''}>${d}</option>`).join('')}</select> <span class="m">(${a.length} تمارين)</span></p><input class="w" placeholder="ابحث عن تمرين" value="${esc(q)}" onchange="q=this.value.trim();draw()"><p></p><div class="r">${M.map((m,k)=>`<button class="${k==mus&&!q?'p':''}" onclick="mus=${k};q='';draw()">${m}</button>`).join('')}</div><p></p>${E.map((e,i)=>!S.hid?.[i]&&(q?(e[1]+e[2]).toLowerCase().includes(q.toLowerCase()):e[0]==mus)?`<div class="c r sp" style="flex-wrap:nowrap"><div><b>${e[1]}</b><div class="m" dir="ltr">${e[2]}</div></div><button class="${a.includes(i)?'':'p'}" style="flex:none;min-width:92px" onclick="put(${i})">${a.includes(i)?'✓ مضاف':'+ أضف'}</button></div>`:'').join('')}<button class="p w" onclick="tab=0;draw();scrollTo(0,0)">تم، روح على تمرين ${tday==new Date().getDay()?'اليوم':'الـ'+DN[tday]}</button>`}
+if(tab==2){const a=week(0),b=week(1);h=`<h1>التطور</h1><div class="c">هذا الأسبوع: ${a.days} أيام، حجم ${a.vol} كغ<br><span class="m">الأسبوع الماضي: ${b.days} أيام، حجم ${b.vol} كغ</span></div><div class="c"><select class="w" onchange="pick=+this.value;draw()">${E.map((e,i)=>`<option value="${i}" ${i==pick?'selected':''}>${e[1]}</option>`).join('')}</select>${chart(pick)}</div>`}
+if(tab>=3&&tab<7){const f=S.food.filter(x=>x.d==day()),s=k=>f.reduce((a,x)=>a+x[k],0),sl=S.sleep.slice(-7);
+const sel=(v,o,on)=>`<select onchange="${on}">${o.map(([k,n])=>`<option value="${k}" ${k==v?'selected':''}>${n}</option>`).join('')}</select>`;
+h=`<h1>المزيد</h1><h2>الجدول</h2><div class="c"><div class="r">${sel(S.days,[2,3,4,5,6].map(n=>[n,n+' أيام']),'S.days=+this.value')}${sel(S.lvl,[['مبتدئ','مبتدئ'],['متوسط','متوسط']],'S.lvl=this.value')}${sel(g.t,['تضخيم','تنشيف','محافظة'].map(x=>[x,x]),'S.goal.t=this.value;save()')}${sel(S.focus,[[-1,'بدون تركيز'],...M.map((m,k)=>[k,'تركيز: '+m])],'S.focus=+this.value')}</div><p></p><button class="p w" onclick="make();tab=0;draw()">أنشئ الجدول (يستبدل الحالي)</button><p class="m">مدة الراحة</p>${sel(S.rest,[60,90,120,180].map(n=>[n,n+' ثانية']),'S.rest=+this.value;save()')}<p class="m">للتذكير: أضف أيام التمرين كحدث متكرر في تقويم موبايلك.</p></div>
+<h2>التغذية</h2><div class="c">باقي ${g.cal-s('c')} سعرة و${g.pro-s('p')} غ بروتين<br><span class="m">كربوهيدرات ${s('k')} غ، دهون ${s('f')} غ</span><div class="r"><input id="fn" placeholder="الوجبة"><input id="fc" type="number" placeholder="سعرات"><input id="fp" type="number" placeholder="بروتين"><input id="fk" type="number" placeholder="كارب"><input id="ff" type="number" placeholder="دهون"><button onclick="food()">أضف الوجبة</button></div>${f.map(x=>`<div class="r sp m">${esc(x.n)}: ${x.c} سعرة<button onclick="S.food.splice(${S.food.indexOf(x)},1);save();draw()">حذف</button></div>`).join('')}<p class="m">أهدافك اليومية (سعرات، بروتين)</p><div class="r"><input type="number" value="${g.cal}" onchange="S.goal.cal=+this.value;save();draw()"><input type="number" value="${g.pro}" onchange="S.goal.pro=+this.value;save();draw()"></div></div>
+<h2>النوم</h2><div class="c"><div class="r">نمت <input id="sa" type="time"> صحيت <input id="sb" type="time"><button onclick="sleep()">حفظ</button></div>${sl.length?`<p>المعدل: ${(sl.reduce((a,x)=>a+x.h,0)/sl.length).toFixed(1)} ساعة</p>`+sl.map(x=>`<div class="m">${x.d}: ${x.h} ساعة (${x.a} إلى ${x.b})${S.log.some(l=>l.d==x.d)?'، تمرّنت':''}</div>`).join(''):''}</div>
+<h2>نسخة احتياطية</h2><div class="c"><textarea id="bk" dir="ltr" placeholder="الصق النسخة هنا للاسترجاع"></textarea><div class="r"><button onclick="$('bk').value=JSON.stringify(S);$('bk').select()">اعرض بياناتي لنسخها</button><button onclick="restore()">استرجع</button></div></div>`;h='<h2>'+h.split('<h2>')[tab-2]}
+if(tab==7){const ds=Object.keys(S.arc||{}).sort().reverse();h='<h1>الأرشيف</h1>'+(ds.length?ds.map(d=>{const ids=Object.keys(S.arc[d]).map(Number);return`<div class="c"><b>${DN[new Date(d+'T12:00').getDay()]} <bdi>${d}</bdi></b>${ids.map(i=>`<p>${E[i][1]}<br><span class="m">${S.arc[d][i].length?fmt({s:S.arc[d][i]}):'بدون مجموعات مسجّلة'}</span><br><button onclick="back([${i}])">أضفه لليوم</button></p>`).join('')}<button class="p w" onclick="back([${ids}])">أضف كل هذا اليوم لتمرين اليوم</button><p><button onclick="this.textContent=='تأكيد الحذف'?drop('${d}'):this.textContent='تأكيد الحذف'">حذف من الأرشيف</button></p></div>`}).join(''):'<p class="m">لسا فاضي. من «تمرين اليوم» اضغط «احفظ».</p>')}
+if(tab==8){const a=td(),i=a[gk];if(i==null)h=`<div class="c"><h1>خلّصت تمرينك 💪</h1><button class="p w" onclick="tab=0;keep(td())">احفظه بالأرشيف</button></div>`;else{const l=sets(i).at(-1)||hist(i).at(-1)?.s.at(-1);h=`<div class="c"><p class="m">تمرين ${gk+1} من ${a.length}</p><h1>${E[i][1]}</h1><p class="m" dir="ltr">${E[i][2]}</p><p>المقترح: ${sugg()}<br>خلّصت ${sets(i).length} مجموعات</p><div class="r"><input id="w${i}" type="number" inputmode="decimal" placeholder="الوزن كغ" value="${l?l.w:''}"><input id="r${i}" type="number" inputmode="numeric" placeholder="تكرارات" value="${l?l.r:''}"></div><p><button class="p w" onclick="add(${i})">✓ خلّصت المجموعة (راحة ${S.rest} ثانية)</button></p><button class="w" onclick="gk++;gk<td().length?rest(S.rest):stop();draw();scrollTo(0,0)">خلّصت التمرين؟ التالي</button></div>`}}
+if(tab==9){const e=E[ei]||[mus,'','','',''],f=(id,v,p)=>`<p><input class="w" id="${id}" placeholder="${p}" value="${v||''}"></p>`;h=`<h1>تعديل</h1><div class="c"><select class="w" onchange="ei=+this.value;draw()"><option value="-1">+ تمرين جديد</option>${E.map((x,i)=>`<option value="${i}" ${i==ei?'selected':''}>${x[1]}${S.hid?.[i]?' (مخفي)':''}</option>`).join('')}</select>${f('en1',e[1],'اسم التمرين')}${f('en2',e[2],'الاسم بالإنجليزي')}<p><select class="w" id="em">${M.map((m,k)=>`<option value="${k}" ${k==e[0]?'selected':''}>${m}</option>`).join('')}</select></p>${f('eh',e[3],'طريقة الأداء')}${f('ex',e[4],'خطأ شائع')}<button class="p w" onclick="saveEx()">احفظ التمرين</button>${ei>=0?`<p><button class="w" onclick="hide()">${S.hid?.[ei]?'رجّعه للقائمة':'أخفه من القائمة'}</button></p>`:''}</div><h2>شكل التطبيق</h2><div class="c"><p class="m">الاسم اللي فوق</p>${f('an',S.name??'محمود فتحي كعبيه','اسمك')}<p class="m">عنوان التطبيق</p>${f('at',S.title||'حديد','العنوان')}<p class="m">مدة الراحة بالثواني</p>${f('ar',S.rest,'90')}<p>لون الأزرار <input type="color" id="ac1" value="${S.color||'#1757c2'}"></p><button class="p w" onclick="saveApp()">احفظ</button></div>`}
+if(tab<0)tday=t;
+if(tab<0)h=`<h1>${S.title||'حديد'}</h1><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[[0,'🏋️','تمرين اليوم'],[1,'📚','كل التمارين'],[3,'📅','جدولي'],[2,'📈','التطور'],[4,'🍽️','التغذية'],[5,'😴','النوم'],[7,'🗂️','الأرشيف'],[6,'💾','نسخة احتياطية']].map(([k,ic,n])=>`<button class="${k?'':'p'}" style="padding:20px 6px;${k?'':'grid-column:1/-1'}" onclick="tab=${k};draw();scrollTo(0,0)"><span style="font-size:30px">${ic}</span><br><b>${n}</b></button>`).join('')}</div>`;
+else h='<button onclick="tab=-1;draw();scrollTo(0,0)">رجوع للرئيسية</button>'+h;
+$('v').innerHTML=`<div class="r sp" style="flex-wrap:nowrap;margin-bottom:8px"><b>${S.name??'محمود فتحي كعبيه'}</b><button onclick="ei=-1;tab=9;draw();scrollTo(0,0)">✏️ تعديل</button></div>`+(toast?`<div class="c" role="status">${toast}</div>`:'')+h;toast='';
+$('n').hidden=true;$('n').style.display='none'}
+draw();
+</script></body></html>
