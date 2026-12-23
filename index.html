@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>حديد | دفتر التمرين</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0d141b;--panel:#151f29;--panel2:#1b2834;--line:#2a3947;--text:#f2f6f8;--muted:#91a2b1;--accent:#b8f34a;--accent2:#d5ff82;--danger:#ff6b6b;--orange:#ffb454;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Alexandria,system-ui,sans-serif;font-size:14px;line-height:1.65}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:520px;min-height:100dvh;margin:auto;padding:0 16px 104px}
+header{padding:22px 2px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:var(--accent);color:#101820;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand strong{font-size:19px;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:-3px}
+.iconbtn{background:var(--panel);color:var(--text);border:1px solid var(--line);width:42px;height:42px;border-radius:14px}
+.screen{display:none}.screen.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:24px;line-height:1.4;margin:8px 0 4px;font-weight:800}h2{font-size:17px;margin:22px 0 12px}h3{font-size:14px;margin:0}
+.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#b8f34a,#d8ff89);color:#14200d;border:0;padding:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:160px;height:160px;border:25px solid #ffffff30;border-radius:50%;left:-48px;top:-62px}
+.hero .eyebrow{font-size:11px;font-weight:700;opacity:.7}.hero h2{font-size:23px;margin:5px 0}.hero p{font-size:12px;opacity:.75;margin:0 0 15px}
+.primary{background:var(--accent);color:#111b12;padding:12px 16px;border-radius:14px;font-weight:800}
+.hero .primary{background:#132015;color:var(--accent);position:relative;z-index:1}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:13px;font-weight:600}
+.ghost{background:transparent;color:var(--muted);padding:8px}.danger{color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 10px}.stat b{display:block;font-size:20px;margin-top:3px}.stat span{font-size:10px;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}.day b{display:block;color:var(--text);font-size:13px}.day.done{border-color:var(--accent);color:var(--accent)}.day.today{background:#26351d;border-color:var(--accent)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.section-head h2{margin:0}
+.exercise{display:flex;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:8px 0}
+.exicon{width:48px;height:48px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.exinfo{flex:1;min-width:0}.exinfo b{display:block;font-size:13px}.exinfo small{color:var(--muted);font-size:10px}
+.add{width:36px;height:36px;border-radius:12px;background:#293b26;color:var(--accent);font-size:21px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#111a23f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabbar{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{background:transparent;color:var(--muted);border-radius:13px;padding:7px 2px;font-size:9px}.tab span{display:block;font-size:19px;margin-bottom:1px}.tab.active{color:var(--accent);background:#28351f}
+.field{width:100%;background:#101820;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 12px;outline:none;min-width:0}
+.field:focus{border-color:var(--accent)}label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{display:inline-flex;padding:5px 9px;border-radius:9px;background:var(--panel2);font-size:10px;color:var(--muted)}
+.exercise-detail{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:12px 0}
+.setrow{display:grid;grid-template-columns:36px 1fr 1fr 42px;gap:7px;align-items:center;margin:8px 0}.setrow input{width:100%;text-align:center;padding:10px 4px}.setnum{color:var(--muted);text-align:center}
+.check{background:#293b26;color:var(--accent);border-radius:10px;padding:9px}
+.progressbar{height:8px;background:#293744;border-radius:20px;overflow:hidden;margin:9px 0}.progressbar i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.empty{text-align:center;padding:28px 15px;color:var(--muted)}.empty .big{font-size:34px;margin-bottom:8px}
+.modal{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:85dvh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:var(--accent);color:#101820;border-radius:12px;padding:10px 16px;font-weight:700;font-size:12px;z-index:20;display:none;white-space:nowrap}
+.timer{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--accent);color:#101820;border-radius:18px;padding:10px 15px;display:none;align-items:center;gap:14px;z-index:6;box-shadow:0 8px 30px #0006}.timer b{font-size:19px}
+.smallbtn{font-size:11px;padding:8px 10px;border-radius:10px;background:var(--panel2);color:var(--text)}
+.chart{display:flex;align-items:end;gap:7px;height:110px;padding:10px 0}.bar{flex:1;background:linear-gradient(180deg,var(--accent),#6e9d2c);border-radius:7px 7px 2px 2px;min-height:4px;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+@media(min-width:600px){body{padding:20px 0}.app{border:1px solid var(--line);border-radius:28px;min-height:calc(100dvh - 40px);padding-bottom:110px}.tabs{bottom:20px}.tabbar{width:min(520px,calc(100% - 32px))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">H</div><div><strong>حديد</strong><small>دفتر التمرين الذكي</small></div></div><button class="iconbtn" onclick="openSettings()" aria-label="الإعدادات">⚙</button></header>
+
+<section id="home" class="screen active">
+  <div class="row between"><div><div class="tiny" id="todayLabel"></div><h1>جاهز تبني عضل؟</h1><div class="muted tiny">كل مجموعة تقرّبك من هدفك.</div></div><span class="pill">💪 استمر</span></div>
+  <div class="card hero"><div class="eyebrow">خطة اليوم</div><h2 id="homeWorkoutTitle">ابدأ بخطتك</h2><p id="homeWorkoutSub">سجّل تمرينك وتابع تقدمك خطوة بخطوة.</p><button class="primary" onclick="startWorkout()">ابدأ التمرين ←</button></div>
+  <div class="stats" style="display:none"><div class="stat"><span>تمارين هذا الأسبوع</span><b id="weekCount">0</b><span>أيام</span></div><div class="stat"><span>وزن الجسم</span><b id="homeWeight">—</b><span>كغ</span></div><div class="stat"><span>جلسات مسجلة</span><b id="sessionCount">0</b><span>إجمالي</span></div></div>
+  <div class="section-head"><h2>أسبوعك</h2><button class="ghost" onclick="showScreen('plan')">تعديل الجدول</button></div><div class="week" id="weekStrip"></div>
+  <div class="section-head"><h2>تمرين اليوم</h2><button class="ghost" onclick="showScreen('workout')">عرض الكل</button></div><div id="todayExercises"></div>
+  <div class="section-head" style="display:none"></div><div class="card" style="display:none"><div class="row between"><span class="muted">هدف البروتين اليومي</span><b id="proteinSummary">0 / 130 غ</b></div><div class="progressbar"><i id="proteinBar" style="width:0%"></i></div><div class="row between"><span class="muted">النوم الأخير</span><b id="sleepSummary">—</b></div></div>
+</section>
+
+<section id="workout" class="screen">
+  <div class="row between"><div><h1>التمارين</h1><div class="muted tiny">اختر تمارينك وأضفها لخطة اليوم.</div></div><button class="primary" onclick="openAddExercise()">＋ تمرين</button></div>
+  <div class="row wrap" style="margin:16px 0 10px" id="muscleFilters"></div>
+  <input class="field" id="exerciseSearch" placeholder="ابحث عن تمرين..." oninput="renderLibrary()">
+  <div id="exerciseList"></div>
+</section>
+
+<section id="plan" class="screen">
+  <h1>جدولي الأسبوعي</h1><p class="muted tiny">حدد أيام التدريب، ثم اختر تمارين كل يوم.</p>
+  <div id="planDays"></div>
+  <div class="card"><h3>إعدادات الخطة</h3><label>مستواك</label><select class="field" id="level" onchange="saveSettings()"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select><label>هدفك</label><select class="field" id="goal" onchange="saveSettings()"><option>بناء عضلات</option><option>قوة</option><option>تنشيف</option><option>محافظة</option></select><label>مدة الراحة بين المجموعات</label><select class="field" id="restSetting" onchange="saveSettings()"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">120 ثانية</option><option value="180">180 ثانية</option></select></div>
+</section>
+
+<section id="progress" class="screen">
+  <h1>تطورك</h1><p class="muted tiny">تابع أرقامك، فالتقدم يصنع الفرق.</p>
+  <div class="stats"><div class="stat"><span>جلساتك</span><b id="pSessions">0</b></div><div class="stat"><span>مجموعاتك</span><b id="pSets">0</b></div><div class="stat"><span>أفضل وزن</span><b id="pBest">—</b></div></div>
+  <div class="card"><div class="row between"><h3>تطور الوزن</h3><select id="progressExercise" class="field" style="width:auto;max-width:60%" onchange="renderProgress()"></select></div><div id="progressChart"></div></div>
+  <div class="card"><h3>قياسات الجسم</h3><div class="grid2"><div><label>وزنك الحالي (كغ)</label><input class="field" id="bodyWeight" type="number" step=".1" placeholder="75"></div><div><label>محيط الذراع (سم)</label><input class="field" id="armMeasure" type="number" step=".1" placeholder="—"></div><div><label>محيط الصدر (سم)</label><input class="field" id="chestMeasure" type="number" step=".1" placeholder="—"></div><div><label>محيط الخصر (سم)</label><input class="field" id="waistMeasure" type="number" step=".1" placeholder="—"></div></div><button class="primary" style="width:100%;margin-top:12px" onclick="saveMeasurements()">حفظ القياسات</button><div id="measurementHistory" class="tiny muted" style="margin-top:12px"></div></div>
+</section>
+
+<section id="history" class="screen">
+  <h1>سجلّي</h1><p class="muted tiny">كل وزن بتسجّله بنحفظ هون لحاله.</p>
+  <input class="field" type="date" id="historyDate" onchange="renderHistory()"><button class="ghost" onclick="$('historyDate').value='';renderHistory()">كل الأيام</button>
+  <div id="historyList"></div>
+</section>
+
+<section id="more" class="screen">
+  <button class="secondary" style="width:100%" onclick="showScreen('plan')">▦ جدولي الأسبوعي</button><button class="secondary" style="width:100%;margin-top:8px" onclick="showScreen('progress')">↗ تطوري وقياساتي</button>
+  <h1>صحتك وتعافيك</h1><p class="muted tiny">التغذية والنوم جزء من نتائجك.</p>
+  <div class="card"><div class="row between"><h3>🍽️ التغذية اليوم</h3><span class="pill" id="calorieTotal">0 سعرة</span></div><div class="stats" style="margin-top:12px"><div class="stat"><span>بروتين</span><b id="foodProtein">0</b><span>غ</span></div><div class="stat"><span>كارب</span><b id="foodCarbs">0</b><span>غ</span></div><div class="stat"><span>دهون</span><b id="foodFat">0</b><span>غ</span></div></div><div class="grid2"><div><label>اسم الوجبة</label><input id="mealName" class="field" placeholder="مثلاً: رز ودجاج"></div><div><label>السعرات</label><input id="mealCal" class="field" type="number" placeholder="500"></div><div><label>البروتين (غ)</label><input id="mealProtein" class="field" type="number" placeholder="35"></div><div><label>الكارب (غ)</label><input id="mealCarbs" class="field" type="number" placeholder="60"></div><div><label>الدهون (غ)</label><input id="mealFat" class="field" type="number" placeholder="12"></div></div><button class="primary" style="width:100%;margin-top:12px" onclick="addMeal()">＋ أضف الوجبة</button><div id="mealList"></div></div>
+  <div class="card"><h3>😴 النوم</h3><div class="grid2"><div><label>وقت النوم</label><input id="sleepStart" class="field" type="time"></div><div><label>وقت الاستيقاظ</label><input id="sleepEnd" class="field" type="time"></div></div><button class="primary" style="width:100%;margin-top:12px" onclick="saveSleep()">حفظ النوم</button><div id="sleepHistory" class="tiny muted" style="margin-top:12px"></div></div>
+  <div class="card"><h3>💾 بياناتك</h3><p class="muted tiny">بياناتك محفوظة على هذا الجهاز. صدّر نسخة احتياطية للاحتفاظ بها أو نقلها.</p><div class="grid2"><button class="secondary" onclick="exportData()">تصدير نسخة</button><button class="secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><button class="ghost danger" style="width:100%;margin-top:10px" onclick="resetData()">مسح جميع البيانات</button></div>
+</section>
+</div>
+
+<nav class="tabs"><div class="tabbar">
+<button class="tab active" data-screen="home" onclick="showScreen('home')"><span>⌂</span>الرئيسية</button>
+<button class="tab" data-screen="workout" onclick="showScreen('workout')"><span>🏋</span>التمارين</button>
+<button class="tab" data-screen="history" onclick="showScreen('history')"><span>🗂️</span>سجلّي</button>
+<button class="tab" data-screen="more" onclick="showScreen('more')"><span>☰</span>المزيد</button>
+</div></nav>
+<div class="timer" id="timer"><span>راحة <b id="timerText">01:30</b></span><button class="smallbtn" onclick="addRest(30)">+30ث</button><button class="smallbtn" onclick="stopTimer()">إيقاف</button></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">إضافة</h3><button class="iconbtn" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dayNames=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const shortDays=['أح','إث','ث','أر','خ','ج','س'];
+const muscles=['الصدر','الظهر','الأكتاف','البايسبس','الترايسبس','الأرجل','البطن','كارديو'];
+const defaultExercises=[
+{id:1,name:'ضغط بنش بالبار',en:'Barbell Bench Press',muscle:0,sets:3,reps:'8–12',tip:'ثبّت لوحي الكتف، وأنزل البار بتحكم باتجاه منتصف الصدر.',icon:'🏋️'},
+{id:2,name:'ضغط مائل بالدمبل',en:'Incline Dumbbell Press',muscle:0,sets:3,reps:'8–12',tip:'اجعل المقعد بزاوية معتدلة وتحكم بالنزول.',icon:'💪'},
+{id:3,name:'تفتيح صدر بالجهاز',en:'Pec Deck',muscle:0,sets:3,reps:'12–15',tip:'حافظ على انثناء بسيط في المرفق ولا تبالغ في مد الذراع.',icon:'🦾'},
+{id:4,name:'سحب أمامي',en:'Lat Pulldown',muscle:1,sets:3,reps:'8–12',tip:'اسحب باتجاه أعلى الصدر مع توجيه المرفقين للأسفل.',icon:'🧗'},
+{id:5,name:'تجديف كيبل جالس',en:'Seated Cable Row',muscle:1,sets:3,reps:'10–12',tip:'حافظ على الجذع ثابتاً واسحب بالمرفقين.',icon:'🚣'},
+{id:6,name:'تجديف دمبل يد واحدة',en:'One Arm Dumbbell Row',muscle:1,sets:3,reps:'10–12',tip:'اسند جسمك واسحب الدمبل باتجاه الورك دون لف الجذع.',icon:'🏋️'},
+{id:7,name:'ضغط أكتاف دمبل',en:'Dumbbell Shoulder Press',muscle:2,sets:3,reps:'8–12',tip:'شد البطن وتجنب تقويس أسفل الظهر.',icon:'🙌'},
+{id:8,name:'رفرفة جانبية',en:'Lateral Raise',muscle:2,sets:3,reps:'12–15',tip:'ارفع بتحكم حتى مستوى الكتف دون تأرجح.',icon:'🪽'},
+{id:9,name:'رفرفة خلفية',en:'Rear Delt Fly',muscle:2,sets:3,reps:'12–15',tip:'حافظ على حركة مضبوطة واستهدف مؤخرة الكتف.',icon:'🪽'},
+{id:10,name:'مرجحة بايسبس',en:'Dumbbell Curl',muscle:3,sets:3,reps:'10–12',tip:'ثبّت المرفق بجانب الجسم وتجنب استخدام الظهر.',icon:'💪'},
+{id:11,name:'بايسبس المطرقة',en:'Hammer Curl',muscle:3,sets:3,reps:'10–12',tip:'اجعل الكفين متقابلين وارفع الوزن بتحكم.',icon:'🔨'},
+{id:12,name:'دفع ترايسبس كيبل',en:'Triceps Pushdown',muscle:4,sets:3,reps:'10–15',tip:'ثبّت المرفقين بجانب الجسم.',icon:'💪'},
+{id:13,name:'تمديد ترايسبس فوق الرأس',en:'Overhead Triceps Extension',muscle:4,sets:3,reps:'10–12',tip:'حافظ على ثبات المرفقين وتحكم بمدى الحركة.',icon:'🙆'},
+{id:14,name:'سكوات',en:'Squat',muscle:5,sets:3,reps:'8–12',tip:'حافظ على ثبات القدمين ووجّه الركبتين باتجاه أصابع القدم.',icon:'🦵'},
+{id:15,name:'ضغط الأرجل',en:'Leg Press',muscle:5,sets:3,reps:'10–12',tip:'انزل بمدى مريح مع بقاء الحوض ثابتاً على المقعد.',icon:'🦿'},
+{id:16,name:'ثني الرجل',en:'Leg Curl',muscle:5,sets:3,reps:'10–15',tip:'نفذ الحركة ببطء ولا تستخدم الزخم.',icon:'🦵'},
+{id:17,name:'رفعة رومانية',en:'Romanian Deadlift',muscle:5,sets:3,reps:'8–12',tip:'ادفع الوركين للخلف وحافظ على الظهر محايداً.',icon:'🏋️'},
+{id:18,name:'بلانك',en:'Plank',muscle:6,sets:3,reps:'30–45 ثانية',tip:'شد البطن والمؤخرة وحافظ على جسم مستقيم.',icon:'🧘'},
+{id:19,name:'كرنش',en:'Crunch',muscle:6,sets:3,reps:'12–15',tip:'ارفع أعلى الظهر دون سحب الرقبة.',icon:'🧘'},
+{id:20,name:'ضغط بنش بالدمبل',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:21,name:'ضغط مائل بالبار',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:22,name:'ضغط منحدر',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:23,name:'ضغط صدر بالجهاز',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:24,name:'ضغط مائل بالجهاز',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:25,name:'ضغط بنش سميث',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:26,name:'تفتيح بالدمبل',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:27,name:'تفتيح بالكيبل',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:28,name:'متوازي للصدر',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:29,name:'تمرين الضغط',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:30,name:'بول أوفر',en:'',muscle:0,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:31,name:'عقلة',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:32,name:'عقلة بالجهاز المساعد',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:33,name:'تجديف بالبار',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:34,name:'تجديف T',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:35,name:'تجديف بالجهاز',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:36,name:'تجديف صدر مسنود',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:37,name:'سحب أمامي ضيق',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:38,name:'سحب بذراع مفرودة',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:39,name:'رفعة ميتة',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:40,name:'تمديد الظهر',en:'',muscle:1,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:41,name:'ضغط أكتاف بالبار',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:42,name:'ضغط أرنولد',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:43,name:'ضغط أكتاف بالجهاز',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:44,name:'ضغط أكتاف سميث',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:45,name:'رفرفة أمامية',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:46,name:'رفرفة جانبية بالكيبل',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:47,name:'رفرفة خلفية بالجهاز',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:48,name:'سحب للوجه',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:49,name:'سحب عمودي',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:50,name:'هز الأكتاف',en:'',muscle:2,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:51,name:'بايسبس بالبار',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:52,name:'بايسبس مقعد مائل',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:53,name:'بايسبس ارتكاز',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:54,name:'بايسبس بالكيبل',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:55,name:'بايسبس تركيز',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:56,name:'بايسبس بالجهاز',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:57,name:'مرجحة الرسغ',en:'',muscle:3,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:58,name:'ترايسبس بالحبل',en:'',muscle:4,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:59,name:'سكل كرشر',en:'',muscle:4,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:60,name:'بنش قبضة ضيقة',en:'',muscle:4,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:61,name:'متوازي ترايسبس',en:'',muscle:4,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:62,name:'ترايسبس بالجهاز',en:'',muscle:4,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:63,name:'سكوات أمامي',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:64,name:'سكوات سميث',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:65,name:'سكوات جوبلت',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:66,name:'هاك سكوات',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:67,name:'سكوات بلغاري',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:68,name:'طعنات',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:69,name:'صعود الدرجة',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:70,name:'مد الرجل',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:71,name:'ثني الرجل جالس',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:72,name:'دفع الورك',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:73,name:'تقريب الفخذ',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:74,name:'تبعيد الفخذ',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:75,name:'ركلة خلفية بالكيبل',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:76,name:'سمانة واقف',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:77,name:'سمانة جالس',en:'',muscle:5,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:78,name:'كرنش بالكيبل',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:79,name:'كرنش بالجهاز',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:80,name:'رفع الأرجل معلق',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:81,name:'رفع الركب',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:82,name:'دراجة أرضية',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:83,name:'لف روسي',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:84,name:'حطاب بالكيبل',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:85,name:'عجلة البطن',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:86,name:'بلانك جانبي',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:87,name:'متسلق الجبل',en:'',muscle:6,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'},
+{id:88,name:'جهاز المشي',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:89,name:'الدراجة الثابتة',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:90,name:'الإليبتيكال',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:91,name:'جهاز التجديف',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:92,name:'جهاز الدرج',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:93,name:'نط الحبل',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'},
+{id:94,name:'حبال القتال',en:'',muscle:7,sets:1,reps:'10–20 دقيقة',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏃'}
+];
+let db={custom:[],plan:{},logs:[],meals:[],sleeps:[],measurements:[],settings:{level:'مبتدئ',goal:'بناء عضلات',rest:90,weight:75},active:null};
+try{const old=JSON.parse(localStorage.getItem('hadid_pro_v1'));if(old)db={...db,...old,settings:{...db.settings,...(old.settings||{})}}}catch(e){}
+let muscleFilter=0,selectedDay=new Date().getDay(),timerEnd=0,timerInterval=null;
+function allExercises(){return [...defaultExercises,...db.custom]}
+function save(){try{localStorage.setItem('hadid_pro_v1',JSON.stringify(db))}catch(e){notify('تعذر الحفظ؛ مساحة التخزين قد تكون ممتلئة.')}}
+function notify(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));renderAll();window.scrollTo(0,0)}
+function getPlan(d){return db.plan[d]||[]}
+function getLogForDate(d){return db.logs.find(x=>x.date===d)}
+function weekStart(){let d=new Date();d.setDate(d.getDate()-d.getDay());d.setHours(0,0,0,0);return d}
+function renderHome(){
+ const now=new Date(),day=now.getDay(),plan=getPlan(day),logged=getLogForDate(today());
+ $('todayLabel').textContent=now.toLocaleDateString('ar-JO',{weekday:'long',day:'numeric',month:'long'});
+ $('homeWorkoutTitle').textContent=plan.length?`${plan.length} تمارين بانتظارك`: 'يوم راحة أو أضف خطة';
+ $('homeWorkoutSub').textContent=logged?'أنهيت جلسة اليوم. أحسنت!':'ابدأ بخطتك وسجل كل مجموعة.';
+ $('weekCount').textContent=db.logs.filter(l=>{let d=new Date(l.date+'T12:00:00');return d>=weekStart()}).length;
+ $('homeWeight').textContent=db.settings.weight||'—';$('sessionCount').textContent=db.logs.length;
+ const strip=$('weekStrip');strip.innerHTML=shortDays.map((n,i)=>{let d=new Date();d.setDate(d.getDate()-day+i);let key=ymd(d);return `<div class="day ${i===day?'today':''} ${db.logs.some(l=>l.date===key)?'done':''}">${n}<b>${d.getDate()}</b></div>`}).join('');
+ $('todayExercises').innerHTML=plan.length?plan.slice(0,4).map(id=>exerciseRow(id,false)).join(''):'<div class="empty"><div class="big">🗓️</div>لم تضف تمارين لهذا اليوم بعد.<br><button class="secondary" style="margin-top:12px" onclick="showScreen(\'plan\')">جهّز جدولك</button></div>';
+ const meals=db.meals.filter(x=>x.date===today()),p=meals.reduce((a,x)=>a+x.protein,0);$('proteinSummary').textContent=`${p} / 130 غ`;$('proteinBar').style.width=Math.min(100,p/130*100)+'%';
+ const sl=db.sleeps.at(-1);$('sleepSummary').textContent=sl?sl.hours+' ساعات':'—';
+}
+function exerciseRow(id,withAdd=true){const e=allExercises().find(x=>x.id===id);if(!e)return '';return `<div class="exercise"><div class="exicon">${e.icon||'🏋️'}</div><div class="exinfo"><b>${e.name}</b><small>${muscles[e.muscle]} • ${e.en||'تمرين مخصص'}</small></div>${withAdd?`<button class="add" onclick="togglePlan(${id})">${getPlan(selectedDay).includes(id)?'✓':'＋'}</button>`:''}</div>`}
+function renderLibrary(){const q=$('exerciseSearch').value.toLowerCase();$('muscleFilters').innerHTML=['الكل',...muscles].map((m,i)=>`<button class="smallbtn" style="${muscleFilter===i?'background:var(--accent);color:#111':''}" onclick="muscleFilter=${i};renderLibrary()">${m}</button>`).join('');let arr=allExercises().filter(e=>(muscleFilter===0||e.muscle===muscleFilter-1)&&(`${e.name} ${e.en||''}`).toLowerCase().includes(q));$('exerciseList').innerHTML=arr.length?arr.map(e=>`<div class="exercise"><div class="exicon">${e.icon||'🏋️'}</div><div class="exinfo" onclick="exerciseInfo(${e.id})"><b>${e.name}</b><small>${muscles[e.muscle]} • ${e.en||'تمرين مخصص'}</small></div><button class="add" onclick="togglePlan(${e.id})">${getPlan(selectedDay).includes(e.id)?'✓':'＋'}</button><button class="ghost" onclick="exerciseInfo(${e.id})">ⓘ</button></div>`).join(''):'<div class="empty">لا توجد تمارين مطابقة.</div>'}
+function togglePlan(id){let a=getPlan(selectedDay);if(a.includes(id))db.plan[selectedDay]=a.filter(x=>x!==id);else{db.plan[selectedDay]=[...a,id]}save();renderAll();notify('تم تحديث الجدول')}
+function renderPlan(){const names=dayNames;$('planDays').innerHTML=names.map((n,i)=>`<div class="card"><div class="row between"><div><b>${n}</b><div class="tiny">${getPlan(i).length} تمارين</div></div><button class="secondary" onclick="selectedDay=${i};showScreen('workout')">إدارة التمارين</button></div><div class="row wrap" style="margin-top:10px">${getPlan(i).map(id=>{let e=allExercises().find(x=>x.id===id);return e?`<span class="pill">${e.name}</span>`:''}).join('')||'<span class="tiny">يوم راحة</span>'}</div></div>`).join('');$('level').value=db.settings.level;$('goal').value=db.settings.goal;$('restSetting').value=db.settings.rest}
+function saveSettings(){db.settings.level=$('level').value;db.settings.goal=$('goal').value;db.settings.rest=+$('restSetting').value;save();notify('تم حفظ الإعدادات')}
+function openAddExercise(){openModal('إضافة تمرين جديد',`<label>اسم التمرين</label><input id="newName" class="field" placeholder="مثلاً: ضغط صدر بالجهاز"><label>العضلة</label><select id="newMuscle" class="field">${muscles.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}</select><label>الاسم بالإنجليزية (اختياري)</label><input id="newEn" class="field" placeholder="Machine Chest Press"><button class="primary" style="width:100%;margin-top:16px" onclick="addCustomExercise()">حفظ التمرين</button>`)}
+function addCustomExercise(){let name=$('newName').value.trim();if(!name)return notify('اكتب اسم التمرين');db.custom.push({id:Date.now(),name,en:$('newEn').value.trim(),muscle:+$('newMuscle').value,sets:3,reps:'8–12',tip:'نفّذ الحركة بتحكم وبمدى مريح.',icon:'🏋️'});save();closeModal();renderAll();notify('تمت إضافة التمرين')}
+function exerciseInfo(id){const e=allExercises().find(x=>x.id===id);if(!e)return;openModal(e.name,`<div class="exicon" style="width:68px;height:68px;font-size:30px;margin:auto">${e.icon||'🏋️'}</div><p class="muted tiny" style="text-align:center">${e.en||''} • ${muscles[e.muscle]}</p><div class="card"><b>طريقة الأداء</b><p class="muted">${e.tip}</p><b>المجموعات والتكرارات المقترحة</b><p class="muted">${e.sets} مجموعات • ${e.reps}</p></div><a style="color:var(--accent)" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.en?e.en+' exercise proper form':'تمرين '+e.name)}">ابحث عن فيديو توضيحي على يوتيوب ↗</a>`)}
+function startWorkout(){let ids=getPlan(new Date().getDay());if(!ids.length){notify('أضف تمارين لليوم أولاً');showScreen('plan');return}const o=db.active;if(o&&o.date===today()){showActiveWorkout();return}if(o&&Object.keys(o.sets).length)db.logs.push({date:o.date,ids:o.ids,sets:o.sets});db.active={date:today(),ids,index:0,sets:{}};save();showActiveWorkout()}
+function showActiveWorkout(){let a=db.active;if(!a)return;let id=a.ids[a.index],e=allExercises().find(x=>x.id===id);if(!e){finishWorkout();return}let sets=a.sets[id]||[];openModal(`التمرين ${a.index+1} من ${a.ids.length}`,`<div class="row between"><div><h2 style="margin:0">${e.name}</h2><div class="tiny">${muscles[e.muscle]} • ${e.en||''}</div></div><span class="pill">${e.sets} × ${e.reps}</span></div><p class="muted tiny">${e.tip}</p><div class="setrow" style="font-size:10px;color:var(--muted)"><span>م</span><span>الوزن كغ</span><span>التكرارات</span><span>تم</span></div><div id="activeSets">${Array.from({length:Math.max(e.sets,sets.length+1)},(_,i)=>{let s=sets[i]||{};return `<div class="setrow"><span class="setnum">${i+1}</span><input class="field" id="sw${i}" type="number" step=".5" placeholder="0" value="${s.weight??''}"><input class="field" id="sr${i}" type="number" placeholder="0" value="${s.reps??''}"><button class="check" onclick="completeSet(${id},${i})">${s.done?'✓':'○'}</button></div>`}).join('')}</div><div class="row between" style="margin-top:15px"><button class="secondary" onclick="previousExercise()">السابق</button><button class="primary" onclick="nextExercise()">التالي ←</button></div><button class="ghost danger" style="width:100%;margin-top:8px" onclick="finishWorkout()">إنهاء الجلسة</button>`)}
+function completeSet(id,i){let a=db.active;if(!a)return;let w=+$(`sw${i}`).value,r=+$(`sr${i}`).value;if(w<0||r<=0)return notify('أدخل الوزن والتكرارات بشكل صحيح');let arr=a.sets[id]||(a.sets[id]=[]);arr[i]={weight:w,reps:r,done:true};save();notify('تم تسجيل المجموعة');startRest(db.settings.rest);showActiveWorkout()}
+function nextExercise(){if(!db.active)return;db.active.index=Math.min(db.active.index+1,db.active.ids.length-1);if(db.active.index===db.active.ids.length-1&&(db.active.sets[db.active.ids.at(-1)]||[]).length)notify('آخر تمرين في الجلسة');save();showActiveWorkout()}
+function previousExercise(){if(!db.active)return;db.active.index=Math.max(0,db.active.index-1);save();showActiveWorkout()}
+function finishWorkout(){if(!db.active)return;let a=db.active,allsets=Object.values(a.sets).flat().filter(s=>s.done);if(!allsets.length){if(!confirm('لم تسجل أي مجموعة. هل تريد إنهاء الجلسة؟'))return}db.logs.push({date:a.date,ids:a.ids,sets:a.sets,finished:new Date().toISOString()});db.active=null;save();closeModal();stopTimer();renderAll();notify('أحسنت! تم حفظ تمرينك')}
+function startRest(sec){timerEnd=Date.now()+sec*1000;$('timer').style.display='flex';clearInterval(timerInterval);timerInterval=setInterval(tickRest,500);tickRest()}
+function tickRest(){let s=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));$('timerText').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(timerInterval);notify('انتهت الراحة، جاهز للمجموعة التالية؟')}}
+function addRest(s){timerEnd+=s*1000;tickRest()}function stopTimer(){clearInterval(timerInterval);$('timer').style.display='none'}
+function renderProgress(){let logs=db.logs,sets=logs.flatMap(l=>Object.values(l.sets||{}).flat().filter(s=>s.done));$('pSessions').textContent=logs.length;$('pSets').textContent=sets.length;$('pBest').textContent=sets.length?Math.max(...sets.map(s=>s.weight))+' كغ':'—';let sel=$('progressExercise');let ex=allExercises();if(!sel.options.length)sel.innerHTML=ex.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');let id=+sel.value||ex[0]?.id;let points=logs.map(l=>({date:l.date,best:Math.max(0,...(l.sets[id]||[]).filter(s=>s.done).map(s=>s.weight))})).filter(x=>x.best>0).slice(-8);let max=Math.max(1,...points.map(x=>x.best));$('progressChart').innerHTML=points.length?`<div class="chart">${points.map(p=>`<div class="bar" style="height:${Math.max(5,p.best/max*100)}%"><span>${p.best}</span></div>`).join('')}</div><div class="tiny muted">آخر ${points.length} جلسات مسجلة • الوزن بالكيلوغرام</div>`:'<div class="empty">سجّل تمارينك لتظهر هنا رسوم تطورك.</div>';let m=db.measurements.at(-1);$('bodyWeight').value=m?.weight??db.settings.weight??'';$('armMeasure').value=m?.arm??'';$('chestMeasure').value=m?.chest??'';$('waistMeasure').value=m?.waist??'';$('measurementHistory').textContent=db.measurements.slice(-5).reverse().map(x=>`${x.date}: ${x.weight||'—'} كغ`).join(' • ')}
+function saveMeasurements(){let x={date:today(),weight:+$('bodyWeight').value||0,arm:+$('armMeasure').value||0,chest:+$('chestMeasure').value||0,waist:+$('waistMeasure').value||0};db.measurements.push(x);if(x.weight)db.settings.weight=x.weight;save();renderProgress();renderHome();notify('تم حفظ قياساتك')}
+function addMeal(){let name=$('mealName').value.trim()||'وجبة';let meal={date:today(),name,cal:+$('mealCal').value||0,protein:+$('mealProtein').value||0,carbs:+$('mealCarbs').value||0,fat:+$('mealFat').value||0};db.meals.push(meal);save();['mealName','mealCal','mealProtein','mealCarbs','mealFat'].forEach(id=>$(id).value='');renderMore();notify('تمت إضافة الوجبة')}
+function renderMore(){let f=db.meals.filter(x=>x.date===today()),sum=k=>f.reduce((a,x)=>a+x[k],0);$('calorieTotal').textContent=sum('cal')+' سعرة';$('foodProtein').textContent=sum('protein');$('foodCarbs').textContent=sum('carbs');$('foodFat').textContent=sum('fat');$('mealList').innerHTML=f.map((x,i)=>`<div class="row between" style="padding:9px 0;border-top:1px solid var(--line)"><div><b>${x.name}</b><div class="tiny">${x.cal} سعرة • بروتين ${x.protein}غ</div></div><button class="ghost danger" onclick="deleteMeal(${db.meals.indexOf(x)})">حذف</button></div>`).join('');$('sleepHistory').innerHTML=db.sleeps.slice(-7).reverse().map(x=>`${x.date}: ${x.hours} ساعة`).join('<br>')||'لم تسجل نومك بعد.'}
+function deleteMeal(i){db.meals.splice(i,1);save();renderMore()}
+function saveSleep(){let a=$('sleepStart').value,b=$('sleepEnd').value;if(!a||!b)return notify('أدخل وقت النوم والاستيقاظ');let min=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};let hours=(((min(b)-min(a)+1440)%1440)/60).toFixed(1);db.sleeps.push({date:today(),start:a,end:b,hours:+hours});save();renderMore();renderHome();notify('تم حفظ النوم')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hadid-backup.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(!o.logs||!o.plan)throw 0;db={...db,...o};save();renderAll();notify('تم استيراد بياناتك')}catch(_){notify('ملف النسخة الاحتياطية غير صالح')}};r.readAsText(f)}
+function resetData(){if(!confirm('هل أنت متأكد؟ سيتم حذف كل بيانات التطبيق.'))return;localStorage.removeItem('hadid_pro_v1');location.reload()}
+function openSettings(){openModal('إعدادات التطبيق',`<p class="muted tiny">يمكنك تحديث وزنك الحالي وهدفك من قسم الجدول والتطور.</p><button class="secondary" style="width:100%" onclick="closeModal();showScreen('plan')">إعدادات خطة التمرين</button><button class="secondary" style="width:100%;margin-top:8px" onclick="closeModal();showScreen('more')">النسخ الاحتياطي والبيانات</button>`)}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function renderHistory(){const f=$('historyDate').value,days={};[...db.logs,...(db.active?[db.active]:[])].forEach(l=>Object.entries(l.sets||{}).forEach(([id,arr])=>{const done=arr.filter(x=>x&&x.done);if(!done.length)return;const d=days[l.date]||(days[l.date]={});d[id]=(d[id]||[]).concat(done)}));const keys=Object.keys(days).sort().reverse().filter(d=>!f||d===f);$('historyList').innerHTML=keys.length?keys.map(d=>`<div class="card"><b>${new Date(d+'T12:00:00').toLocaleDateString('ar-JO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b>${Object.entries(days[d]).map(([id,a])=>{const e=allExercises().find(x=>x.id===+id);return `<div style="margin-top:10px">${e?e.name:'تمرين محذوف'}<div class="tiny">${a.map(x=>x.weight+' كغ × '+x.reps).join('، ')}</div></div>`}).join('')}</div>`).join(''):`<p class="muted">${f?'ما في تسجيل بهذا التاريخ.':'سجّل أول وزن وبيظهر هون.'}</p>`}
+function renderAll(){renderHistory();renderHome();renderLibrary();renderPlan();renderProgress();renderMore()}
+// نقل بيانات النسخة السابقة (مفتاح hadid) مرة واحدة، بدون حذف القديم
+function migrate(){try{if(localStorage.getItem('hadid_pro_v1'))return;const o=JSON.parse(localStorage.getItem('hadid'));if(!o)return;
+const names='ضغط بنش بالبار|ضغط مائل بالدمبل|تمرين الضغط|سحب أمامي|تجديف بالكيبل|تجديف بالدمبل|ضغط أكتاف بالدمبل|رفرفة جانبية|سحب للوجه|مرجحة بايسبس|ترايسبس بالكيبل|مرجحة المطرقة|سكوات|ضغط الأرجل|رفعة رومانية|بلانك|كرنش|رفع الأرجل|ضغط بنش بالدمبل|ضغط مائل بالبار|ضغط منحدر|ضغط صدر بالجهاز|تفتيح بالدمبل|تفتيح بالجهاز|تفتيح بالكيبل|متوازي للصدر|عقلة|عقلة بقبضة معكوسة|تجديف بالبار|تجديف T|تجديف بالجهاز|سحب بذراع مفرودة|رفعة ميتة|تمديد الظهر|ضغط بالبار|ضغط أرنولد|ضغط أكتاف بالجهاز|رفرفة أمامية|رفرفة خلفية|رفرفة جانبية بالكيبل|سحب عمودي|هز الأكتاف|بايسبس بالبار|بايسبس مقعد مائل|بايسبس ارتكاز|بايسبس بالكيبل|تركيز|ترايسبس فوق الرأس|سكل كرشر|بنش قبضة ضيقة|متوازي ترايسبس|سكوات أمامي|هاك سكوات|سكوات بلغاري|طعنات|مد الرجل|ثني الرجل|دفع الورك|سمانة واقف|سمانة جالس|كرنش بالكيبل|رفع الأرجل معلق|دراجة|لف روسي|متسلق الجبل|عجلة البطن|بلانك جانبي'.split('|'),alias={'تجديف بالكيبل':'تجديف كيبل جالس','تجديف بالدمبل':'تجديف دمبل يد واحدة','ضغط أكتاف بالدمبل':'ضغط أكتاف دمبل','ترايسبس بالكيبل':'دفع ترايسبس كيبل','مرجحة المطرقة':'بايسبس المطرقة','تفتيح بالجهاز':'تفتيح صدر بالجهاز','ضغط بالبار':'ضغط أكتاف بالبار','تركيز':'بايسبس تركيز','ترايسبس فوق الرأس':'تمديد ترايسبس فوق الرأس','دراجة':'دراجة أرضية'};
+const group=i=>i<18?Math.floor(i/3):i<26?0:i<34?1:i<42?2:i<51?3:i<60?4:5,map={};
+const id=i=>{if(map[i])return map[i];const c=o.ed?.[i]||(i>=names.length?o.custom?.[i-names.length]:null),n=c?c[1]:names[i];if(!n)return 0;let e=allExercises().find(x=>x.name===(alias[n]||n));if(!e){const m=c?+c[0]:group(+i);e={id:Date.now()+ +i,name:n,en:c?.[2]||'',muscle:m<3?m:m===3?(n.includes('ترايسبس')?4:3):m+1,sets:3,reps:'8–12',tip:c?.[3]||'نفّذ الحركة بتحكم.',icon:'🏋️'};db.custom.push(e)}return map[i]=e.id};
+const conv=a=>a.map(x=>({weight:x.w,reps:x.r,done:true})),days={};
+Object.entries(o.arc||{}).forEach(([d,v])=>Object.entries(v).forEach(([i,a])=>{if(a.length)(days[d]||(days[d]={}))[i]=a}));
+(o.log||[]).forEach(l=>(days[l.d]||(days[l.d]={}))[l.e]=l.s);
+db.logs=Object.entries(days).sort().map(([d,v])=>{const sets={};Object.entries(v).forEach(([i,a])=>{const k=id(i);if(k)sets[k]=(sets[k]||[]).concat(conv(a))});return{date:d,ids:Object.keys(sets).map(Number),sets}});
+Object.entries(o.plan||{}).forEach(([d,a])=>db.plan[d]=a.map(id).filter(Boolean));
+db.meals=(o.food||[]).map(x=>({date:x.d,name:x.n,cal:x.c,protein:x.p,carbs:x.k,fat:x.f}));
+db.sleeps=(o.sleep||[]).map(x=>({date:x.d,start:x.a,end:x.b,hours:x.h}));
+if(o.rest)db.settings.rest=o.rest;save()}catch(e){}}
+migrate();
+renderAll();
+</script>
+</body></html>
